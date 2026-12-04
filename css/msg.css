@@ -1,0 +1,4 @@
+.msg { position: fixed; z-index: 20; top: 18px; right: 20px; max-width: 360px; }
+.msg p { margin: 0; padding: 13px 18px; background: #267d48; color: white; border-radius: 8px; box-shadow: 0 3px 10px #0002; }
+.msg.error p { background: #a93636; }
+.msg.hidden { display: none; }
