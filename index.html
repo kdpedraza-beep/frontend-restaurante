@@ -4,15 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurante XYZ</title>
-    <link rel="stylesheet" href="css/estilos.css">
-    <link rel="stylesheet" href="css/forms.css">
-    <link rel="stylesheet" href="css/modals.css">
-    <link rel="stylesheet" href="css/msg.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tema.css">
 </head>
 <body>
     <div id="login-content" class="login-content">
-        <form name="login-form" class="login-card">
+        <div class="login-brand">
             <h1>Restaurante XYZ</h1>
+            <p>Mesas, reservas, menú y pedidos en un solo lugar.</p>
+        </div>
+        <form name="login-form" class="login-card">
+            <h2>Iniciar sesión</h2>
             <p>Ingresa para administrar el restaurante</p>
             <label for="usuario">Usuario o correo</label>
             <input type="text" name="usuario" id="usuario" required>
@@ -23,21 +27,20 @@
     </div>
 
     <div id="app-content" class="app-content hidden">
-        <header>
-            <div>
+        <aside class="sidebar">
+            <header>
                 <h1>Restaurante XYZ</h1>
                 <p>Panel de administración</p>
-            </div>
-            <button id="logout-btn" class="btn-secondary">Cerrar sesión</button>
-        </header>
-
-        <nav>
-            <button class="nav-btn active" data-section="inicio">Inicio</button>
-            <button class="nav-btn" data-section="mesas">Mesas</button>
-            <button class="nav-btn" data-section="reservas">Reservas</button>
-            <button class="nav-btn" data-section="productos">Productos</button>
-            <button class="nav-btn" data-section="pedidos">Pedidos</button>
-        </nav>
+            </header>
+            <nav>
+                <button class="nav-btn active" data-section="inicio">Inicio</button>
+                <button class="nav-btn" data-section="mesas">Mesas</button>
+                <button class="nav-btn" data-section="reservas">Reservas</button>
+                <button class="nav-btn" data-section="productos">Productos</button>
+                <button class="nav-btn" data-section="pedidos">Pedidos</button>
+                <button id="logout-btn" class="btn-secondary">Cerrar sesión</button>
+            </nav>
+        </aside>
 
         <main>
             <section id="inicio-section" class="section">

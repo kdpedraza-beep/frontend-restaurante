@@ -1,7 +1,23 @@
-// Funciones para construir elementos HTML dinámicamente, como en el ejemplo de clase.
+const ESTADOS_VISUALES = {
+    "disponible": "ok", "confirmada": "ok", "entregado": "ok", "pagado": "ok", "sí": "ok",
+    "pendiente": "warn", "ocupada": "warn",
+    "reservada": "info", "en preparacion": "info", "en preparación": "info",
+    "finalizada": "",
+    "cancelada": "bad", "cancelado": "bad", "fuera servicio": "bad", "fuera de servicio": "bad", "no": "bad"
+};
+
 const crearCelda = (contenido) => {
     const celda = document.createElement("td");
-    celda.textContent = contenido === null || contenido === undefined ? "" : contenido;
+    const texto = contenido === null || contenido === undefined ? "" : String(contenido);
+    const clave = texto.toLowerCase();
+    if (Object.hasOwn(ESTADOS_VISUALES, clave)) {
+        const badge = document.createElement("span");
+        badge.className = "badge-state " + ESTADOS_VISUALES[clave];
+        badge.textContent = texto;
+        celda.appendChild(badge);
+    } else {
+        celda.textContent = texto;
+    }
     return celda;
 };
 
